@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדריך ביצועים — Gal Adika Movement</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --black:#080808; --dark:#111; --dark2:#161616; --card:#1c1c1c;
+  --card2:#212121; --border:#272727; --border2:#303030;
+  --orange:#e8541a; --orange2:#ff6b35; --orange-glow:rgba(232,84,26,0.13);
+  --text:#f0ede8; --muted:#777; --light:#bbb; --light2:#999;
+  --green:#3d7a35; --gold:#c9a030; --blue:#2d7dd2;
+  --red-dim:#7a2020;
+}
+html { scroll-behavior: smooth; }
+body { font-family:'Heebo',sans-serif; background:var(--black); color:var(--text); direction:rtl; overflow-x:hidden; line-height:1.7; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  background: var(--dark);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 60px 24px 80px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content:''; position:absolute; top:-100px; right:-100px;
+  width:500px; height:500px;
+  background: radial-gradient(circle, rgba(232,84,26,0.10) 0%, transparent 65%);
+  pointer-events:none;
+}
+.hero::after {
+  content:''; position:absolute; bottom:-80px; left:-80px;
+  width:400px; height:400px;
+  background: radial-gradient(circle, rgba(232,84,26,0.06) 0%, transparent 65%);
+  pointer-events:none;
+}
+.hero-brand { font-size:11px; font-weight:800; letter-spacing:4px; color:var(--orange); margin-bottom:28px; text-transform:uppercase; }
+.hero h1 { font-size:clamp(32px,7vw,68px); font-weight:900; line-height:1.1; margin-bottom:20px; }
+.hero h1 span { color:var(--orange); }
+.hero-sub { font-size:clamp(14px,2vw,18px); color:var(--muted); max-width:560px; margin-bottom:44px; line-height:1.8; }
+.hero-pills { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:48px; }
+.hero-pill {
+  padding:8px 18px; border-radius:30px; font-size:12px; font-weight:700;
+  border:1px solid var(--border2); color:var(--light2); letter-spacing:0.5px;
+}
+.cta-btn {
+  display:inline-block; padding:16px 40px; background:var(--orange);
+  color:#fff; font-size:15px; font-weight:800; border-radius:8px;
+  cursor:pointer; border:none; font-family:'Heebo',sans-serif;
+  transition:all 0.2s; letter-spacing:0.5px;
+}
+.cta-btn:hover { background:var(--orange2); transform:translateY(-2px); }
+.hero-scroll { position:absolute; bottom:28px; left:50%; transform:translateX(-50%); font-size:20px; color:var(--border2); animation:bounce 2s infinite; }
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+/* ── NAV ── */
+.nav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(8,8,8,0.92); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex; overflow-x:auto; padding:0 16px;
+  scrollbar-width:none;
+}
+.nav::-webkit-scrollbar { display:none; }
+.nav-tab {
+  flex-shrink:0; padding:14px 16px; font-size:12px; font-weight:700;
+  color:var(--muted); cursor:pointer; border-bottom:2px solid transparent;
+  transition:all 0.2s; white-space:nowrap; background:none;
+  border-top:none; border-left:none; border-right:none;
+  font-family:'Heebo',sans-serif; letter-spacing:0.5px;
+}
+.nav-tab:hover { color:var(--light); }
+.nav-tab.active { color:var(--orange); border-bottom-color:var(--orange); }
+
+/* ── SECTIONS ── */
+.section { display:none; max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+.section.active { display:block; }
+
+/* ── SECTION HEADER ── */
+.sec-header { margin-bottom:28px; }
+.sec-eyebrow { font-size:10px; font-weight:800; letter-spacing:3px; color:var(--orange); text-transform:uppercase; margin-bottom:8px; }
+.sec-title { font-size:clamp(22px,4vw,32px); font-weight:900; line-height:1.2; margin-bottom:8px; }
+.sec-title span { color:var(--orange); }
+.sec-desc { font-size:14px; color:var(--muted); line-height:1.7; }
+
+/* ── CARDS ── */
+.card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin-bottom:12px; }
+.card-title { font-size:15px; font-weight:800; margin-bottom:6px; }
+.card p { font-size:13.5px; color:var(--light); line-height:1.7; }
+.card-icon { font-size:24px; margin-bottom:10px; }
+
+/* ── GRID ── */
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:16px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; }
+
+/* ── MEAL CARDS ── */
+.meal-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:10px; transition:border-color 0.2s; }
+.meal-card:hover { border-color:var(--orange); }
+.meal-num { font-size:10px; font-weight:800; color:var(--orange); letter-spacing:2px; margin-bottom:8px; }
+.meal-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+.chip { background:rgba(232,84,26,0.1); border:1px solid rgba(232,84,26,0.22); border-radius:20px; padding:3px 11px; font-size:12px; color:var(--text); }
+.meal-divider { height:1px; background:var(--border); margin:8px 0; }
+.meal-why-label { font-size:10px; font-weight:800; color:var(--orange); letter-spacing:1px; text-transform:uppercase; margin-bottom:4px; }
+.meal-why { font-size:12.5px; color:var(--muted); line-height:1.6; }
+
+/* ── FOOD TAGS ── */
+.food-group { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-bottom:10px; }
+.food-group-title { font-size:13px; font-weight:800; margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+.tags { display:flex; flex-wrap:wrap; gap:7px; }
+.tag { background:var(--card2); border:1px solid var(--border); border-radius:6px; padding:4px 12px; font-size:12.5px; color:var(--light); }
+.tag.limit { background:rgba(122,32,32,0.15); border-color:rgba(200,60,60,0.2); color:#c07070; }
+.tag.caution { background:rgba(201,160,48,0.08); border-color:rgba(201,160,48,0.25); color:var(--gold); }
+
+/* ── PLATE VIZ ── */
+.plate-bar { display:flex; height:56px; border-radius:10px; overflow:hidden; margin-bottom:14px; }
+.plate-seg { display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex:1; }
+.plate-seg.protein { background:var(--orange); color:#fff; }
+.plate-seg.carbs { background:var(--gold); color:#fff; }
+.plate-seg.veggies { background:var(--green); color:#fff; }
+.plate-legend { display:flex; gap:16px; flex-wrap:wrap; }
+.legend-dot { width:10px; height:10px; border-radius:50%; display:inline-block; margin-left:6px; }
+
+/* ── TIP BOX ── */
+.tip-box { background:var(--orange-glow); border:1px solid rgba(232,84,26,0.28); border-radius:12px; padding:16px 20px; margin-bottom:12px; }
+.tip-title { font-size:13px; font-weight:800; color:var(--orange2); margin-bottom:6px; }
+.tip-text { font-size:13px; color:var(--light); line-height:1.65; }
+
+.caution-box { background:rgba(201,160,48,0.07); border:1px solid rgba(201,160,48,0.22); border-radius:10px; padding:14px 18px; margin-top:10px; }
+.caution-box p { font-size:13px; color:var(--gold); }
+
+.info-box { background:rgba(45,125,210,0.08); border:1px solid rgba(45,125,210,0.22); border-radius:10px; padding:14px 18px; margin-bottom:12px; }
+.info-box-title { font-size:12px; font-weight:800; color:var(--blue); margin-bottom:5px; letter-spacing:0.5px; }
+.info-box p { font-size:13px; color:var(--light); line-height:1.65; }
+
+/* ── RULES ── */
+.rule-item { display:flex; align-items:flex-start; gap:14px; padding:14px 0; border-bottom:1px solid var(--border); }
+.rule-item:last-child { border-bottom:none; }
+.rule-num { min-width:30px; height:30px; background:var(--orange); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:900; color:#fff; flex-shrink:0; margin-top:2px; }
+.rule-body strong { font-size:14px; font-weight:800; display:block; margin-bottom:2px; }
+.rule-body p { font-size:13px; color:var(--light); }
+
+/* ── SUPPLEMENTS ── */
+.supp-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin-bottom:10px; }
+.supp-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px; flex-wrap:wrap; gap:6px; }
+.supp-name { font-size:15px; font-weight:900; }
+.supp-badge { font-size:10px; font-weight:800; letter-spacing:1px; color:var(--orange); background:var(--orange-glow); border:1px solid rgba(232,84,26,0.25); border-radius:20px; padding:3px 10px; text-transform:uppercase; }
+.supp-desc { font-size:13px; color:var(--light); line-height:1.65; margin-bottom:6px; }
+.supp-science { font-size:12px; color:var(--muted); font-style:italic; border-top:1px solid var(--border); padding-top:6px; margin-top:6px; }
+.supp-dose { font-size:12px; color:var(--muted); margin-top:4px; }
+
+/* ── RECOVERY ── */
+.recovery-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin-bottom:12px; }
+.recovery-header { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.recovery-icon { font-size:26px; }
+.recovery-title { font-size:16px; font-weight:900; }
+.recovery-sub { font-size:11px; color:var(--orange); font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+.recovery-body { font-size:13px; color:var(--light); line-height:1.7; }
+.recovery-steps { margin-top:10px; padding-top:10px; border-top:1px solid var(--border); }
+.recovery-step { display:flex; gap:10px; padding:6px 0; font-size:13px; color:var(--light); }
+.step-dot { width:6px; height:6px; border-radius:50%; background:var(--orange); flex-shrink:0; margin-top:7px; }
+
+/* ── SLEEP ── */
+.sleep-timeline { position:relative; padding-right:24px; }
+.sleep-timeline::before { content:''; position:absolute; right:0; top:0; bottom:0; width:2px; background:linear-gradient(to bottom, var(--orange), var(--border)); border-radius:2px; }
+.sleep-item { position:relative; padding-bottom:20px; }
+.sleep-item:last-child { padding-bottom:0; }
+.sleep-dot { position:absolute; right:-30px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--orange); border:2px solid var(--black); }
+.sleep-time { font-size:11px; font-weight:800; color:var(--orange); letter-spacing:1px; margin-bottom:3px; }
+.sleep-title { font-size:14px; font-weight:800; margin-bottom:3px; }
+.sleep-text { font-size:13px; color:var(--light); line-height:1.6; }
+
+/* ── WATER ── */
+.water-calc { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin-bottom:14px; }
+.water-display { font-size:38px; font-weight:900; color:var(--orange); }
+.water-display span { font-size:18px; font-weight:400; color:var(--muted); }
+input[type=range] { width:100%; accent-color:var(--orange); height:4px; margin:12px 0 6px; cursor:pointer; }
+
+/* ── SIGNALS ── */
+.signal-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.signal-item { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px 16px; display:flex; gap:10px; align-items:flex-start; }
+.signal-text { font-size:13px; color:var(--light); }
+
+/* ── HUBERMAN ── */
+.huberman-card { background:linear-gradient(135deg, #0e0e18 0%, #111 100%); border:1px solid #2a2a4a; border-radius:12px; padding:20px 22px; margin-bottom:12px; }
+.huberman-label { font-size:10px; font-weight:800; letter-spacing:2px; color:#7878dd; text-transform:uppercase; margin-bottom:6px; }
+.huberman-title { font-size:15px; font-weight:900; margin-bottom:8px; }
+.huberman-body { font-size:13px; color:var(--light); line-height:1.7; }
+.huberman-source { font-size:11px; color:#5555aa; margin-top:8px; font-style:italic; }
+
+/* ── MENTAL ── */
+.mental-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px 22px; margin-bottom:12px; }
+.mental-num { font-size:32px; font-weight:900; color:var(--orange); opacity:0.3; line-height:1; margin-bottom:6px; }
+.mental-title { font-size:15px; font-weight:900; margin-bottom:8px; }
+.mental-body { font-size:13px; color:var(--light); line-height:1.7; }
+
+/* ── SECTION DIVIDER ── */
+.sec-divider { height:1px; background:var(--border); margin:28px 0; }
+.subsection-title { font-size:11px; font-weight:800; letter-spacing:2px; color:var(--orange); text-transform:uppercase; margin:24px 0 14px; }
+
+/* ── FINAL CTA ── */
+.final-box { background:var(--orange-glow); border:1px solid rgba(232,84,26,0.35); border-radius:14px; padding:32px 24px; text-align:center; margin-top:20px; }
+.final-box h2 { font-size:22px; font-weight:900; margin-bottom:8px; }
+.final-box p { font-size:14px; color:var(--muted); }
+
+@media(max-width:520px) {
+  .grid2,.grid3 { grid-template-columns:1fr; }
+  .signal-grid { grid-template-columns:1fr; }
+  .plate-seg { font-size:10px; }
+  .hero h1 { font-size:32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-brand"><img src="data:image/png;base64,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" alt="Gal Adika Movement" style="height:52px;filter:invert(1);opacity:0.95;margin-bottom:4px;"></div>
+  <h1>מדריך <span>ביצועים</span><br>מלא</h1>
+  <p class="hero-sub">תזונה · התאוששות · שינה · מנטליות · תוספים<br>מבוסס על המדע העדכני ביותר</p>
+  <div class="hero-pills">
+    <span class="hero-pill">🥩 תזונה עקרונות</span>
+    <span class="hero-pill">💪 התאוששות</span>
+    <span class="hero-pill">🌙 שינה</span>
+    <span class="hero-pill">🧠 מנטליות</span>
+    <span class="hero-pill">💊 תוספים</span>
+    <span class="hero-pill">💧 הידרציה</span>
+  </div>
+  <button class="cta-btn" onclick="document.querySelector('.nav').scrollIntoView({behavior:'smooth'})">התחל לקרוא ↓</button>
+  <div class="hero-scroll">↓</div>
+</section>
+
+<!-- NAV -->
+<div style="background:rgba(8,8,8,0.96);border-bottom:1px solid #1a1a1a;padding:10px 20px;display:flex;align-items:center;justify-content:center;">
+  <img src="data:image/png;base64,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" alt="Gal Adika Movement" style="height:32px;filter:invert(1);opacity:0.85;">
+</div>
+<nav class="nav" id="mainnav">
+  <button class="nav-tab active" onclick="show('nutrition',this)">תזונה</button>
+  <button class="nav-tab" onclick="show('meals',this)">ארוחות</button>
+  <button class="nav-tab" onclick="show('recovery',this)">התאוששות</button>
+  <button class="nav-tab" onclick="show('sleep',this)">שינה</button>
+  <button class="nav-tab" onclick="show('mental',this)">מנטליות</button>
+  <button class="nav-tab" onclick="show('supps',this)">תוספים</button>
+  <button class="nav-tab" onclick="show('water',this)">מים</button>
+  <button class="nav-tab" onclick="show('rules',this)">כללי אצבע</button>
+</nav>
+
+<!-- ══ NUTRITION ══ -->
+<div id="sec-nutrition" class="section active">
+  <div class="sec-header">
+    <div class="sec-eyebrow">עקרונות תזונה</div>
+    <h2 class="sec-title">אוכלים <span>חכם</span>, לא פחות</h2>
+    <p class="sec-desc">מזון אמיתי, עקביות לאורך זמן, ללא ספירת קלוריות. המטרה היא לבנות הרגלים שעובדים לך — לא דיאטה שאתה עוזב אחרי שבועיים.</p>
+  </div>
+
+  <div class="subsection-title">הצלחה — שליש שליש שליש</div>
+  <div class="card">
+    <div class="plate-bar">
+      <div class="plate-seg protein">⅓ חלבון</div>
+      <div class="plate-seg carbs">⅓ פחמימה</div>
+      <div class="plate-seg veggies">⅓ ירקות</div>
+    </div>
+    <div class="plate-legend">
+      <span><span class="legend-dot" style="background:var(--orange)"></span>⅓ חלבון</span>
+      <span><span class="legend-dot" style="background:var(--gold)"></span>⅓ פחמימה</span>
+      <span><span class="legend-dot" style="background:var(--green)"></span>⅓ ירקות</span>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:10px">אחרי אימון? אפשר להגדיל מעט את הפחמימה.</p>
+  </div>
+
+  <div class="subsection-title">מקורות חלבון</div>
+  <div class="food-group">
+    <div class="food-group-title">🥩 בשר ועוף</div>
+    <div class="tags"><span class="tag">חזה עוף</span><span class="tag">פרגית</span><span class="tag">הודו</span><span class="tag">בשר בקר רזה</span><span class="tag">סטייק אנטריקוט</span><span class="tag">סטייק סינטה</span><span class="tag">קציצות ביתיות</span></div>
+  </div>
+  <div class="food-group">
+    <div class="food-group-title">🐟 דגים</div>
+    <div class="tags"><span class="tag">סלמון</span><span class="tag">טונה</span><span class="tag">מושט</span><span class="tag">לברק</span><span class="tag">דניס</span><span class="tag">אמנון</span><span class="tag">סרדינים</span></div>
+  </div>
+  <div class="food-group">
+    <div class="food-group-title">🥚 ביצים ומוצרי חלב</div>
+    <div class="tags"><span class="tag">ביצים</span><span class="tag">יוגורט עתיר חלבון</span><span class="tag">גבינות איכותיות במידה</span></div>
+  </div>
+
+  <div class="subsection-title">פחמימות איכותיות</div>
+  <div class="food-group">
+    <div class="tags"><span class="tag">תפוחי אדמה</span><span class="tag">בטטה</span><span class="tag">אורז</span><span class="tag">קינואה</span><span class="tag">שיבולת שועל</span><span class="tag">לחם מחמצת</span><span class="tag">לחם כוסמין</span></div>
+  </div>
+
+  <div class="subsection-title">שומנים טובים</div>
+  <div class="food-group">
+    <div class="tags"><span class="tag">אבוקדו</span><span class="tag">שמן זית</span><span class="tag">טחינה גולמית</span><span class="tag">חמאת בוטנים טבעית</span><span class="tag">קקאו</span><span class="tag">אגוזי מלך</span><span class="tag">שקדים</span><span class="tag">קשיו</span><span class="tag">פקאן</span></div>
+  </div>
+
+  <div class="subsection-title">פירות</div>
+  <div class="food-group">
+    <div class="tags"><span class="tag">תפוח</span><span class="tag">בננה</span><span class="tag">תות שדה</span><span class="tag">פירות יער</span><span class="tag">אגס</span><span class="tag">קיווי</span><span class="tag">תפוז</span><span class="tag">נקטרינה</span></div>
+    <div class="caution-box"><p>⚠️ לשים לב לכמות: אבטיח, מלון, מנגו ואננס — עשירים יותר בסוכר. לאכול בהנאה אבל לא בכמויות גדולות, במיוחד בערב.</p></div>
+  </div>
+
+  <div class="subsection-title">להפחית</div>
+  <div class="food-group">
+    <div class="tags"><span class="tag limit">מטוגן</span><span class="tag limit">חטיפים</span><span class="tag limit">ממתקים</span><span class="tag limit">משקאות ממותקים</span><span class="tag limit">אולטרה מעובד</span><span class="tag limit">מאפים תעשייתיים</span></div>
+  </div>
+
+  <div class="subsection-title">סימנים שאתה בכיוון</div>
+  <div class="signal-grid">
+    <div class="signal-item"><span>✅</span><div class="signal-text">שבע אחרי ארוחות</div></div>
+    <div class="signal-item"><span>✅</span><div class="signal-text">אנרגיה טובה במהלך היום</div></div>
+    <div class="signal-item"><span>✅</span><div class="signal-text">התאוששות טובה מאימונים</div></div>
+    <div class="signal-item"><span>✅</span><div class="signal-text">שיפור בביצועים</div></div>
+    <div class="signal-item"><span>✅</span><div class="signal-text">משקל והיקפים מתקדמים</div></div>
+    <div class="signal-item"><span>✅</span><div class="signal-text">שינה טובה</div></div>
+  </div>
+</div>
+
+<!-- ══ MEALS ══ -->
+<div id="sec-meals" class="section">
+  <div class="sec-header">
+    <div class="sec-eyebrow">ארוחות</div>
+    <h2 class="sec-title">אפשרויות <span>ארוחות</span></h2>
+    <p class="sec-desc">לכל ארוחה יש הסבר מדוע השילוב עובד — תזונה שאתה מבין, לא פועל.</p>
+  </div>
+
+  <div class="subsection-title">ארוחות בוקר</div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 1</div>
+    <div class="meal-chips"><span class="chip">4 ביצים</span><span class="chip">2 פרוסות מחמצת</span><span class="chip">סלט ירקות גדול</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">ביצים נותנות חלבון מלא עם כל חומצות האמינו. לחם מחמצת מתעכל לאט ומשמר אנרגיה. הסלט מוסיף סיבים וויטמינים שמפעילים את הגוף בבוקר.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 2</div>
+    <div class="meal-chips"><span class="chip">יוגורט עתיר חלבון</span><span class="chip">בננה</span><span class="chip">אגוזים ושקדים</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">ארוחה קלה ומהירה. חלבון מהיוגורט, אנרגיה מהבננה, שומן טוב מהאגוזים. מתאימה למי שאין לו רעב גדול בבוקר.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 3</div>
+    <div class="meal-chips"><span class="chip">חביתה 3-4 ביצים</span><span class="chip">אבוקדו</span><span class="chip">ירקות</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">חלבון ושומן בריא שומרים על שובע ממושך וייצוב סוכר בדם. מתאימה לימים פחות אקטיביים.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 4</div>
+    <div class="meal-chips"><span class="chip">שיבולת שועל</span><span class="chip">יוגורט טבעי</span><span class="chip">פירות יער / בננה</span><span class="chip">אגוזים</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">שיבולת שועל משחררת אנרגיה לאט. היוגורט מוסיף חלבון. מושלם לפני אימון בוקר.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 5</div>
+    <div class="meal-chips"><span class="chip">שייק חלבון</span><span class="chip">בננה</span><span class="chip">חמאת בוטנים טבעית</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">פתרון מהיר לימים עמוסים. חלבון מיידי, אנרגיה מהבננה, שומן טוב שמאזן את הארוחה.</div>
+  </div>
+
+  <div class="subsection-title">ארוחות צהריים</div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 1</div>
+    <div class="meal-chips"><span class="chip">חזה עוף</span><span class="chip">בטטה בתנור</span><span class="chip">סלט גדול</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">חלבון רזה + פחמימה מלאה + סיבים. ארוחת צהריים קלאסית ומאוזנת לכל מטרה.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 2</div>
+    <div class="meal-chips"><span class="chip">פרגית</span><span class="chip">אורז</span><span class="chip">ירקות מוקפצים</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">פרגית מספקת שומן טוב וחלבון. האורז פחמימה נקייה — מתאים מצוין אחרי אימון.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 3</div>
+    <div class="meal-chips"><span class="chip">סטייק סינטה / אנטריקוט</span><span class="chip">תפוחי אדמה בתנור</span><span class="chip">סלט</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">בשר בקר עשיר בחלבון, ברזל, אבץ וB12 — קריטיים לאנרגיה ולתפקוד. תפוחי אדמה — פחמימה משביעה ופשוטה.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 4</div>
+    <div class="meal-chips"><span class="chip">סלמון</span><span class="chip">קינואה</span><span class="chip">ירקות</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">סלמון — חלבון + אומגה 3 טבעית להתאוששות. קינואה — מכילה את כל חומצות האמינו, נדיר בצומח.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 5</div>
+    <div class="meal-chips"><span class="chip">קציצות בקר ביתיות</span><span class="chip">אורז / קינואה</span><span class="chip">ירקות</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">ביתי = ללא חומרים משמרים. קל להכין מראש ולאכול לאורך היום.</div>
+  </div>
+
+  <div class="subsection-title">ארוחות ערב</div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 1</div>
+    <div class="meal-chips"><span class="chip">חביתה 4 ביצים</span><span class="chip">סלט גדול</span><span class="chip">לחם מחמצת</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">ארוחת ערב קלה אבל מלאה בחלבון. הסלט מספק סיבים לעיכול בלילה. לחם מחמצת לא מעמיס לפני שינה.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 2</div>
+    <div class="meal-chips"><span class="chip">טונה</span><span class="chip">אבוקדו</span><span class="chip">ירקות</span><span class="chip">לחם כוסמין</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">טונה — חלבון רזה מהיר. אבוקדו — שומן טוב לספיגת ויטמינים. ארוחה קלה שלא מכבידה בערב.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 3</div>
+    <div class="meal-chips"><span class="chip">יוגורט עתיר חלבון</span><span class="chip">פירות</span><span class="chip">אגוזים</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">היוגורט מכיל קזאין — חלבון שמתפרק לאט בלילה ומזין את השרירים בזמן שינה. מושלם לערב.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 4</div>
+    <div class="meal-chips"><span class="chip">סלט גדול עם עוף / טונה</span><span class="chip">טחינה</span><span class="chip">לחם מחמצת</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">נפח גדול, קלוריות מאוזנות. הטחינה מוסיפה שומן טוב וסידן. מתאים לימים ללא אימון.</div>
+  </div>
+  <div class="meal-card">
+    <div class="meal-num">אפשרות 5</div>
+    <div class="meal-chips"><span class="chip">דג לבן בתנור</span><span class="chip">ירקות בתנור</span><span class="chip">שמן זית</span></div>
+    <div class="meal-divider"></div>
+    <div class="meal-why-label">למה זה עובד</div>
+    <div class="meal-why">ארוחה נקייה ומינימליסטית. חלבון רזה, ערכים תזונתיים שמורים. מושלם לערב אחרי יום כבד.</div>
+  </div>
+
+  <div class="subsection-title">תזמון סביב אימון</div>
+  <div class="tip-box">
+    <div class="tip-title">⚡ לפני אימון — 60-120 דקות לפני</div>
+    <div class="tip-text">יוגורט עם פרי · בננה עם שקדים · לחם מחמצת עם ביצים · שיבולת שועל עם יוגורט. המטרה: להגיע לאימון עם אנרגיה ולא עם קיבה מלאה.</div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-title">💪 אחרי אימון — בתוך שעתיים</div>
+    <div class="tip-text">חלבון + פחמימה. עוף ואורז · טונה ולחם · יוגורט עם פרי · חביתה ותפוח אדמה. זה הזמן הכי טוב לפחמימות — הגוף סופג אותן לשריר.</div>
+  </div>
+  <div class="tip-box">
+    <div class="tip-title">🍔 כשאוכלים ג'אנק — החלטה אחת קטנה</div>
+    <div class="tip-text">המבורגר? בסדר גמור. תוותר על הציפס ותאכל סלט בצד. לא שלמות — החלטה אחת חכמה שמשנה את התוצאה.</div>
+  </div>
+</div>
+
+<!-- ══ RECOVERY ══ -->
+<div id="sec-recovery" class="section">
+  <div class="sec-header">
+    <div class="sec-eyebrow">התאוששות</div>
+    <h2 class="sec-title">האימון מהווה <span>20%</span></h2>
+    <p class="sec-desc">ההתאוששות היא ה-80% שאנשים מתעלמים ממנה. השריר לא גדל באימון — הוא גדל במנוחה.</p>
+  </div>
+
+  <div class="recovery-card">
+    <div class="recovery-header">
+      <div class="recovery-icon">🧊</div>
+      <div>
+        <div class="recovery-title">אמבטיית קרח — Cold Plunge</div>
+        <div class="recovery-sub">פיזיו עולמי · Huberman Protocol</div>
+      </div>
+    </div>
+    <div class="recovery-body">חשיפה לקור מפחיתה דלקת, מאיצה התאוששות שרירים, משפרת מחזור דם ומגבירה אדרנלין ודופמין. חשוב: לא מיד אחרי אימון כוח — לחכות לפחות 24 שעות כדי לא לעצור את תהליך בניית השריר.</div>
+    <div class="recovery-steps">
+      <div class="recovery-step"><div class="step-dot"></div>טמפרטורה: 7–12 מעלות</div>
+      <div class="recovery-step"><div class="step-dot"></div>משך: 2–5 דקות לכניסה</div>
+      <div class="recovery-step"><div class="step-dot"></div>תדירות: 1–2 פעמים בשבוע</div>
+      <div class="recovery-step"><div class="step-dot"></div>עיתוי: רק 24 שעות לאחר אימון כוח — לא לפני ולא מיד אחרי</div>
+    </div>
+    <div class="huberman-source">מקור: Huberman Lab, Journal of Physiology</div>
+  </div>
+
+  <div class="recovery-card">
+    <div class="recovery-header">
+      <div class="recovery-icon">🌡️</div>
+      <div>
+        <div class="recovery-title">סאונה — Heat Exposure</div>
+        <div class="recovery-sub">פיזיו עולמי · Rhonda Patrick Protocol</div>
+      </div>
+    </div>
+    <div class="recovery-body">חשיפה לחום מגבירה הורמוני גדילה (עד 200% לאחר 20 דקות), מעודדת הפקת Heat Shock Proteins שמגינים על שרירים, ומשפרת התאוששות ומחזור דם. ד"ר רונדה פטריק מצאה קשר ישיר בין שימוש קבוע בסאונה לאריכות ימים.</div>
+    <div class="recovery-steps">
+      <div class="recovery-step"><div class="step-dot"></div>טמפרטורה: 80–100 מעלות</div>
+      <div class="recovery-step"><div class="step-dot"></div>משך: 15–20 דקות לסשן</div>
+      <div class="recovery-step"><div class="step-dot"></div>תדירות: 3–4 פעמים בשבוע</div>
+      <div class="recovery-step"><div class="step-dot"></div>שתייה מרובה לפני ואחרי</div>
+    </div>
+    <div class="huberman-source">מקור: Rhonda Patrick / FoundMyFitness, JAMA Internal Medicine</div>
+  </div>
+
+  <div class="recovery-card">
+    <div class="recovery-header">
+      <div class="recovery-icon">🫁</div>
+      <div>
+        <div class="recovery-title">נשימה — Breathing Protocols</div>
+        <div class="recovery-sub">Huberman · Wim Hof · Box Breathing</div>
+      </div>
+    </div>
+    <div class="recovery-body">טכניקות נשימה מסויימות מפעילות את מערכת העצבים הפאראסימפטטית — מצב "מנוחה ועיכול" שמאיץ התאוששות.</div>
+    <div class="recovery-steps">
+      <div class="recovery-step"><div class="step-dot"></div>Physiological Sigh (Huberman): שאיפה כפולה דרך האף + נשיפה ארוכה דרך הפה. מרגיע מיידי.</div>
+      <div class="recovery-step"><div class="step-dot"></div>Box Breathing (NAVY SEALs): שאיפה 4 שניות → עצירה 4 → נשיפה 4 → עצירה 4. לאחר אימון אינטנסיבי.</div>
+      <div class="recovery-step"><div class="step-dot"></div>4–7–8: שאיפה 4, עצירה 7, נשיפה 8. לפני שינה.</div>
+    </div>
+    <div class="huberman-source">מקור: Huberman Lab Podcast, Stanford Neuroscience</div>
+  </div>
+
+  <div class="recovery-card">
+    <div class="recovery-header">
+      <div class="recovery-icon">🧘</div>
+      <div>
+        <div class="recovery-title">NSDR — Non-Sleep Deep Rest</div>
+        <div class="recovery-sub">Huberman Protocol · Yoga Nidra</div>
+      </div>
+    </div>
+    <div class="recovery-body">פרוטוקול NSDR (Yoga Nidra) הוא 10–20 דקות של מנוחה עמוקה ללא שינה. מחקרים מראים שהוא מחזיר עד 20% מאיכות השינה שאבדה, מגביר דופמין ב-65%, ומאיץ התאוששות מוחית ופיזית. הוברמן ממליץ עליו לאחר כל אימון קשה או לאחר לילה גרוע.</div>
+    <div class="recovery-steps">
+      <div class="recovery-step"><div class="step-dot"></div>לשכב שטוח, עיניים עצומות</div>
+      <div class="recovery-step"><div class="step-dot"></div>לעקוב אחרי הדרכת Yoga Nidra (יש ב-YouTube)</div>
+      <div class="recovery-step"><div class="step-dot"></div>10–20 דקות אחרי אימון או בצהריים</div>
+    </div>
+    <div class="huberman-source">מקור: Huberman Lab, Journal of Cognitive Enhancement</div>
+  </div>
+
+  <div class="recovery-card">
+    <div class="recovery-header">
+      <div class="recovery-icon">🌅</div>
+      <div>
+        <div class="recovery-title">הליכה — זריחה / שקיעה</div>
+        <div class="recovery-sub">Huberman · Peter Attia · חיבור חברתי</div>
+      </div>
+    </div>
+    <div class="recovery-body">הליכה בחוץ בשעות הזריחה או השקיעה היא אחד הדברים הכי חזקים שאפשר לעשות לגוף ולמוח. אור השמש מסנכרן שעון ביולוגי, מגביר סרוטונין ומפחית קורטיזול. לצאת עם חבר, בן משפחה, או סתם עם אנשים — החיבור החברתי מוסיף שכבה נוספת של ריפוי שאף תוסף לא יכול לתת.</div>
+    <div class="recovery-steps">
+      <div class="recovery-step"><div class="step-dot"></div>עיתוי: זריחה — לסנכרן שעון ביולוגי ולהעלות אנרגיה. שקיעה — להוריד קורטיזול ולהכין לשינה</div>
+      <div class="recovery-step"><div class="step-dot"></div>משך: 20–60 דקות</div>
+      <div class="recovery-step"><div class="step-dot"></div>תדירות: 5–7 פעמים בשבוע</div>
+      <div class="recovery-step"><div class="step-dot"></div>עם מי: עם חבר, בן זוג, קולגה — שיחה בזמן הליכה = כפל ערך</div>
+      <div class="recovery-step"><div class="step-dot"></div>בלי אוזניות לפחות חלק מהזמן — לתת למוח לנוח</div>
+    </div>
+    <div class="huberman-source">מקור: Huberman Lab, Peter Attia MD, Blue Zones Research</div>
+  </div>
+
+  <div class="recovery-card">
+    <div class="recovery-header">
+      <div class="recovery-icon">💆</div>
+      <div>
+        <div class="recovery-title">עיסוי ורולינג — Soft Tissue Work</div>
+        <div class="recovery-sub">Kelly Starrett · Gray Cook Protocol</div>
+      </div>
+    </div>
+    <div class="recovery-body">קלי סטארט (מייסד MobilityWOD, עבד עם NFL ו-NBA) וגריי קוק (מפתח FMS) מדגישים שניידות ורקמה רכה הם הבסיס למניעת פציעות וביצועים גבוהים. עיסוי עם כדור פיזיו הוא אחת הדרכים הנגישות ביותר לשחרור רקמה עמוק.</div>
+    <div class="recovery-steps">
+      <div class="recovery-step"><div class="step-dot"></div>כדור פיזיו: 1–2 דקות על כל קבוצת שרירים — כפות רגליים, שוקיים, ירכיים, גב, כתפיים</div>
+      <div class="recovery-step"><div class="step-dot"></div>טכניקה: ללחוץ על נקודות כואבות ולחכות שהכאב יפחת (לא לגלגל מהר)</div>
+      <div class="recovery-step"><div class="step-dot"></div>פומרולר לשרירים גדולים: קוואד, ירכיים, גב עליון</div>
+      <div class="recovery-step"><div class="step-dot"></div>עיסוי מקצועי: פעם בשבועיים–שלושה לפחות</div>
+      <div class="recovery-step"><div class="step-dot"></div>מתיחות דינמיות לפני אימון, סטטיות אחרי</div>
+    </div>
+    <div class="huberman-source">מקור: Kelly Starrett — Becoming a Supple Leopard</div>
+  </div>
+
+  <div class="tip-box" style="margin-top:20px;">
+    <div class="tip-title">🔑 עיקרון ה-Supercompensation</div>
+    <div class="tip-text">הגוף מתחזק לא בזמן האימון — אלא בזמן ההתאוששות. אימון ללא התאוששות מספקת = דריכה במקום. שינה + תזונה + ניהול סטרס = הנוסחה האמיתית לביצועים.</div>
+  </div>
+</div>
+
+<!-- ══ SLEEP ══ -->
+<div id="sec-sleep" class="section">
+  <div class="sec-header">
+    <div class="sec-eyebrow">שינה</div>
+    <h2 class="sec-title">השינה היא <span>התוסף הכי טוב</span></h2>
+    <p class="sec-desc">אנדרו הוברמן אומר שאם הייתה לו עוד כלי אחד לשיפור בריאות, ביצועים ואריכות ימים — הוא היה בוחר שינה. לפני כל תוסף אחר.</p>
+  </div>
+
+  <div class="huberman-card">
+    <div class="huberman-label">Huberman Lab — Sleep Protocol</div>
+    <div class="huberman-title">אור שמש בבוקר — הכי חשוב</div>
+    <div class="huberman-body">יציאה לאור שמש טבעי ב-30–60 דקות הראשונות לאחר הקימה מסנכרנת את השעון הביולוגי (circadian rhythm). זה קובע את זמן שחרור המלטונין בלילה. גם ביום מעונן — אור חיצוני עדיין חזק פי 10–50 מאור ביתי.</div>
+    <div class="huberman-source">מחקר: Stanford Neuroscience — Satchin Panda PhD</div>
+  </div>
+
+  <div class="subsection-title">פרוטוקול שינה — שעה אחר שעה</div>
+  <div class="card" style="padding:20px 24px;">
+    <div class="sleep-timeline">
+      <div class="sleep-item">
+        <div class="sleep-dot"></div>
+        <div class="sleep-time">בוקר — מיד אחרי קימה</div>
+        <div class="sleep-title">אור שמש + תנועה</div>
+        <div class="sleep-text">10–30 דקות של אור שמש ישיר. גם הליכה קצרה בחוץ. מסנכרן את הקורטיזול ואת השעון הביולוגי.</div>
+      </div>
+      <div class="sleep-item">
+        <div class="sleep-dot"></div>
+        <div class="sleep-time">שעתיים לפני שינה</div>
+        <div class="sleep-title">להפחית מסך ואור כחול</div>
+        <div class="sleep-text">אור כחול מסכים מדכא מלטונין ב-50%. משקפי חסימת אור כחול או מצב לילה על מסכים.</div>
+      </div>
+      <div class="sleep-item">
+        <div class="sleep-dot"></div>
+        <div class="sleep-time">שעה לפני שינה</div>
+        <div class="sleep-title">הורדת טמפרטורה + הרפיה</div>
+        <div class="sleep-text">מקלחת פושרת (לא חמה) מורידה את טמפרטורת הגוף לאחר מכן — אות לגוף לישון. חדר שינה: 18–20 מעלות.</div>
+      </div>
+      <div class="sleep-item">
+        <div class="sleep-dot"></div>
+        <div class="sleep-time">30 דקות לפני שינה</div>
+        <div class="sleep-title">מגנזיום גליצינאט + L-Theanine</div>
+        <div class="sleep-text">מגנזיום גליצינאט מרגיע את מערכת העצבים. L-Theanine (200 מ"ג) מפחית חרדה ומשפר כניסה לשינה ללא ישנוניות בבוקר.</div>
+      </div>
+      <div class="sleep-item">
+        <div class="sleep-dot"></div>
+        <div class="sleep-time">מטרה: 7–9 שעות</div>
+        <div class="sleep-title">שלבי שינה</div>
+        <div class="sleep-text">Deep Sleep (N3) — תיקון פיזי ושרירים. REM — עיבוד זיכרון ומנטל. שניהם קריטיים לביצועים.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection-title">מה הורס שינה</div>
+  <div class="grid2">
+    <div class="card"><div class="card-title" style="color:#c07070">❌ אלכוהול</div><p>נראה שמרגיע אבל מהרס REM sleep ומונע שינה עמוקה.</p></div>
+    <div class="card"><div class="card-title" style="color:#c07070">❌ קפה אחרי 14:00</div><p>חצי חיים של קפאין — 5–6 שעות. שתוי ב-15:00 עדיין פעיל ב-21:00.</p></div>
+    <div class="card"><div class="card-title" style="color:#c07070">❌ מסך לפני שינה</div><p>אור כחול + תכנים מעוררים = מוח ער לאחר שכיבה.</p></div>
+    <div class="card"><div class="card-title" style="color:#c07070">❌ חדר חם</div><p>הגוף צריך להוריד טמפרטורה לישון. מעל 22 מעלות = שינה שטחית יותר.</p></div>
+  </div>
+
+  <div class="huberman-card">
+    <div class="huberman-label">Huberman — Sleep Toolkit</div>
+    <div class="huberman-title">שגרת "Wind Down" — 3 שלבים</div>
+    <div class="huberman-body">1. דימוי חלש — לא לדאוג לא לתכנן. כתוב רשימת מטלות למחר ושחרר אותן מהמוח.<br>2. גוף — מקלחת, מגנזיום, חדר קריר, חשכה מלאה.<br>3. מנטל — קריאה פיזית (לא מסך), נשימות 4–7–8, NSDR 10 דקות.</div>
+    <div class="huberman-source">מקור: Huberman Lab — Master Your Sleep</div>
+  </div>
+</div>
+
+<!-- ══ MENTAL ══ -->
+<div id="sec-mental" class="section">
+  <div class="sec-header">
+    <div class="sec-eyebrow">מנטליות</div>
+    <h2 class="sec-title">המוח <span>מוביל</span> את הגוף</h2>
+    <p class="sec-desc">הביצועים הפיזיים שלך תלויים בעיקר במה שקורה בין האוזניים. מנטליות נכונה היא לא מוטיבציה — היא מיומנות שמתרגלים.</p>
+  </div>
+
+  <div class="mental-card">
+    <div class="mental-num">01</div>
+    <div class="mental-title">Growth Mindset — Huberman על נוירופלסטיות</div>
+    <div class="mental-body">הוברמן מסביר שמוח מבוגר עדיין יכול לשנות את עצמו — נוירופלסטיות. השינוי מתרחש כשיש אי-נוחות + תשומת לב. כל אימון קשה שאתה מסיים הוא אימון מנטלי, לא רק פיזי. המוח לומד "אני יכול לסיים גם כשקשה".</div>
+  </div>
+
+  <div class="mental-card">
+    <div class="mental-num">02</div>
+    <div class="mental-title">Dopamine Framing — לאהוב את התהליך</div>
+    <div class="mental-body">הוברמן: מה שקובע את רמת הדופמין שלנו הוא לא רק המטרה — אלא ה-narrative שאנחנו מספרים לעצמנו על המסע. אם תספר לעצמך שהאימון הוא העונש — זה ירגיש כך. אם תספר שהוא ההשקעה — המוח יפריש דופמין בזמן האימון עצמו.</div>
+  </div>
+
+  <div class="mental-card">
+    <div class="mental-num">03</div>
+    <div class="mental-title">כלל 40% — David Goggins</div>
+    <div class="mental-body">כשהמוח אומר "נגמר" — אתה בסך הכל ב-40% מהיכולת האמיתית שלך. זה לא סיסמה — זה מנגנון הגנה אבולוציוני. הגוף מגן על עצמו לפני שנגמרים המשאבים. ללמוד להבדיל בין כאב אמיתי לאי-נוחות מנטלית.</div>
+  </div>
+
+  <div class="mental-card">
+    <div class="mental-num">04</div>
+    <div class="mental-title">ויזואליזציה — Sports Psychology</div>
+    <div class="mental-body">מחקרים מהאולימפיאדה מראים שאתלטים שמבצעים ויזואליזציה מנטלית לפני תחרות מגיעים לתוצאות טובות יותר. המוח לא מבדיל בין תרגול אמיתי לדמיוני — אותם מסלולים עצביים מופעלים. 5 דקות ויזואליזציה לפני אימון מגדילה ביצועים.</div>
+  </div>
+
+  <div class="mental-card">
+    <div class="mental-num">05</div>
+    <div class="mental-title">כלל ה-80/20 — אל תהיה מושלם</div>
+    <div class="mental-body">80% מהזמן תאכל נכון, תישן נכון, תתאמן נכון. ה-20% הנותרים — לחיות. שלמות אינה קיימת וניסיון להשיג אותה מוביל ל-burnout ולזניחת ההרגלים לגמרי. התמדה עדיפה פי עשרה על שלמות.</div>
+  </div>
+
+  <div class="huberman-card">
+    <div class="huberman-label">Huberman — Stress Protocol</div>
+    <div class="huberman-title">Reframe — סטרס כדלק</div>
+    <div class="huberman-body">מחקר של Alia Crum (Stanford) שהוברמן מצטט: אנשים שהאמינו שסטרס "מגביר ביצועים" — באמת ביצעו טוב יותר תחת לחץ. אנשים שהאמינו שסטרס "מזיק" — ביצועיהם נפלו. המציאות לא השתנתה — רק ה-framing. לרנן לומר: "המתח הזה מכין אותי לאימון".</div>
+    <div class="huberman-source">מקור: Alia Crum PhD, Stanford SPARQ</div>
+  </div>
+</div>
+
+<!-- ══ SUPPLEMENTS ══ -->
+<div id="sec-supps" class="section">
+  <div class="sec-header">
+    <div class="sec-eyebrow">תוספי תזונה</div>
+    <h2 class="sec-title">תוספים <span>מבוססי מחקר</span></h2>
+    <p class="sec-desc">תוספים הם שכבה על גבי תזונה טובה. ללא תזונה נכונה — רוב התוספים לא יעשו שינוי משמעותי.</p>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">🌙 מגנזיום גליצינאט</div><div class="supp-badge">ערב</div></div>
+    <div class="supp-desc">הצורה הנספגת ביותר של מגנזיום. מרגיע את מערכת העצבים, משפר שינה עמוקה ומסייע להתאוששות שרירים בלילה.</div>
+    <div class="supp-science">Huberman: "המגנזיום הכי יעיל לשינה — גליצינאט, לא ציטראט."</div>
+    <div class="supp-dose">מינון: 200–400 מ"ג, 30–60 דקות לפני שינה</div>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">☀️ מגנזיום מאלאט</div><div class="supp-badge">בוקר</div></div>
+    <div class="supp-desc">תורם לייצור אנרגיה בתאים. מפחית עייפות שרירים ומשפר ביצועים. לא מרדים — מתאים לשימוש בוקר.</div>
+    <div class="supp-dose">מינון: 200–400 מ"ג בבוקר, עם ארוחה</div>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">💪 קריאטין מונוהידראט</div><div class="supp-badge">כל יום</div></div>
+    <div class="supp-desc">אחד התוספים הנחקרים ביותר — מאות מחקרים. מגדיל ATP בשריר, מאפשר יותר כוח ועוד חזרה. גם תומך בבריאות מוחית.</div>
+    <div class="supp-science">Huberman: "קריאטין הוא אחד מהתוספים הבודדים עם evidence חזק לביצועים ולמוח."</div>
+    <div class="supp-dose">מינון: 3–5 גרם ביום, כל יום ברציפות. לא חייב ליד אימון.</div>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">🐟 אומגה 3</div><div class="supp-badge">עם ארוחה</div></div>
+    <div class="supp-desc">EPA ו-DHA מפחיתים דלקות, תומכים בלב ומוח. מסייעים לאזן תהליכים דלקתיים אחרי אימונים. גם משפרים מצב רוח.</div>
+    <div class="supp-science">Huberman ממליץ על 2–3 גרם EPA ביום, מעבר לDHA לשיפור מצב רוח וביצועים.</div>
+    <div class="supp-dose">מינון: 1–3 גרם EPA+DHA ביום, עם ארוחה שמכילה שומן</div>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">☀️ ויטמין D3 + K2</div><div class="supp-badge">בוקר</div></div>
+    <div class="supp-desc">קריטי לשרירים, עצמות ומערכת חיסון. רוב האנשים סובלים ממחסור גם בישראל. K2 מכוון את הסידן לעצמות.</div>
+    <div class="supp-dose">מינון: 2,000–4,000 IU D3 + 100 מק"ג K2, עם שומן</div>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">🍵 L-Theanine</div><div class="supp-badge">לפני שינה / סטרס</div></div>
+    <div class="supp-desc">חומצת אמינו מתה ירוק. מפחיתה חרדה, משפרת כניסה לשינה ומחזקת ריכוז. ללא ישנוניות בבוקר.</div>
+    <div class="supp-science">Huberman: "L-Theanine 100–200 מ"ג לפני שינה — עוזר לאנשים שהמוח שלהם "לא נכבה"."</div>
+    <div class="supp-dose">מינון: 100–200 מ"ג, לפני שינה או בזמן סטרס</div>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">🦠 פרוביוטיקה</div><div class="supp-badge">בוקר / ערב</div></div>
+    <div class="supp-desc">מיקרוביום בריא = עיכול טוב = ספיגה טובה של כל מה שאוכלים. תומכת בחיסון ובמצב רוח (ציר מעי–מוח).</div>
+    <div class="supp-dose">מינון: 10–20 מיליארד CFU ביום, מגוון זנים</div>
+  </div>
+
+
+  <div class="subsection-title">מוצרים מומלצים — קישורי רכישה</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">מוצרים שנבחרו בקפידה — ניתן לרכוש דרך iHerb ישירות.</p>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">🌙 NOW Foods — Magnesium Glycinate 100mg</div><div class="supp-badge">ערב</div></div>
+    <div class="supp-desc">קל לספיגה, מפחית התכווצויות שרירים ומשפר שינה עמוקה. אחד המוצרים המומלצים ביותר.</div>
+    <div class="supp-dose">1–2 טבליות בערב לפני שינה</div>
+    <a href="https://iherb.co/B4moQqy5?rcode=DHG0801&utm_medium=appshare" target="_blank" style="display:inline-block;margin-top:10px;padding:7px 16px;background:var(--orange);color:#fff;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">לרכישה ב-iHerb ↗</a>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">🌙 Solaray — Magnesium Glycinate 350mg</div><div class="supp-badge">ערב</div></div>
+    <div class="supp-desc">מגנזיום גליצינאט בריכוז גבוה — מפחית התכווצויות ומסייע בהתאוששות שרירים.</div>
+    <div class="supp-dose">1–2 קפסולות בערב או אחרי אימון</div>
+    <a href="https://iherb.co/Sx3dy6PZ?rcode=OLY1279&utm_medium=appshare" target="_blank" style="display:inline-block;margin-top:10px;padding:7px 16px;background:var(--orange);color:#fff;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">לרכישה ב-iHerb ↗</a>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">☀️ Nutricost — Magnesium Malate 700mg</div><div class="supp-badge">בוקר</div></div>
+    <div class="supp-desc">תומך בתפקוד אנרגטי של השרירים, מפחית עייפות ומסייע לאימונים אינטנסיביים.</div>
+    <div class="supp-dose">קפסולה אחת ביום עם ארוחה</div>
+    <a href="https://iherb.co/jYgQtPGf?rcode=DHG0801&utm_medium=appshare" target="_blank" style="display:inline-block;margin-top:10px;padding:7px 16px;background:var(--orange);color:#fff;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">לרכישה ב-iHerb ↗</a>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">💪 קריאטין מונוהידראט</div><div class="supp-badge">כל יום</div></div>
+    <div class="supp-desc">אחד התוספים הנחקרים ביותר בעולם. משפר ביצועי כוח, מגדיל מסת שריר ומסייע בהתאוששות. גם תומך בקוגניציה וזיכרון.</div>
+    <div class="supp-dose">3–5 גרם ביום. שלב טעינה (אופציונלי): 20–25 גרם ל-7 ימים. לשתות הרבה מים.</div>
+    <a href="https://iherb.co/z2Njm11K?utm_medium=appshare" target="_blank" style="display:inline-block;margin-top:10px;padding:7px 16px;background:var(--orange);color:#fff;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">לרכישה ב-iHerb ↗</a>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">🌿 Thorne — Curcumin Phytosome 500mg</div><div class="supp-badge">עם ארוחה</div></div>
+    <div class="supp-desc">כורכום בפורמולה מתקדמת עם ספיגה גבוהה פי 29 מהרגיל. מפחית דלקות אחרי אימון, מקל על כאבי מפרקים ושרירים ומשפר גמישות.</div>
+    <div class="supp-dose">1–2 קפסולות פעמיים ביום עם ארוחה</div>
+    <a href="https://iherb.co/5yb28H4T?rcode=DHU5551&utm_medium=appshare" target="_blank" style="display:inline-block;margin-top:10px;padding:7px 16px;background:var(--orange);color:#fff;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">לרכישה ב-iHerb ↗</a>
+  </div>
+
+  <div class="supp-card">
+    <div class="supp-top"><div class="supp-name">🌙 Swanson — Valerian Root Extract</div><div class="supp-badge">ערב</div></div>
+    <div class="supp-desc">תמצית ולריאן טבעית — מרגיעה את מערכת העצבים ומקדמת שינה עמוקה. מתאים לאחר אימון אינטנסיבי.</div>
+    <div class="supp-dose">1–2 קפסולות בערב לפני שינה</div>
+    <a href="https://iherb.co/7a5BeXVm?rcode=OLY1279&utm_medium=appshare" target="_blank" style="display:inline-block;margin-top:10px;padding:7px 16px;background:var(--orange);color:#fff;border-radius:6px;font-size:12px;font-weight:700;text-decoration:none;">לרכישה ב-iHerb ↗</a>
+  </div>
+
+  <div class="tip-box" style="margin-top:16px;">
+    <div class="tip-title">⚠️ חשוב לדעת</div>
+    <div class="tip-text">תוספים אינם תרופות. אם יש מחלות רקע, שימוש בתרופות או תוצאות חריגות בבדיקות דם — להתייעץ עם רופא או דיאטן לפני שימוש קבוע.</div>
+  </div>
+</div>
+
+<!-- ══ WATER ══ -->
+<div id="sec-water" class="section">
+  <div class="sec-header">
+    <div class="sec-eyebrow">הידרציה</div>
+    <h2 class="sec-title">מים — <span>הבסיס</span></h2>
+    <p class="sec-desc">ירידה של 2% בהידרציה גורמת לירידה של עד 20% בביצועים קוגניטיביים ופיזיים. זה לפני שמרגישים צמאים.</p>
+  </div>
+
+  <div class="water-calc">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:8px">משקל גוף — כמות מים יומית</div>
+    <div class="water-display" id="water-result">2.5–2.8 <span>ליטר ביום</span></div>
+    <input type="range" id="weight-slider" min="50" max="120" value="70" oninput="updateWater(this.value)">
+    <div style="font-size:12px;color:var(--muted)" id="weight-display">70 ק"ג</div>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-title">🌡️ בקיץ ואחרי אימון</div>
+    <div class="tip-text">להוסיף 0.5–1 ליטר על הכמות הרגילה בימי אימון, חום, או הזעה מרובה.</div>
+  </div>
+
+  <div class="subsection-title">מתי לשתות</div>
+  <div class="card" style="padding:0 18px;">
+    <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:22px;width:36px;text-align:center;flex-shrink:0">🌅</span>
+      <div><strong style="display:block;font-size:14px;margin-bottom:3px">בבוקר</strong><span style="font-size:13px;color:var(--light)">כוס גדולה מיד לאחר הקימה — מפעיל את הגוף ושוטף רעלים מהלילה.</span></div>
+    </div>
+    <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:22px;width:36px;text-align:center;flex-shrink:0">🥛</span>
+      <div><strong style="display:block;font-size:14px;margin-bottom:3px">לפני כל ארוחה — 2 כוסות, 30 דקות לפני</strong><span style="font-size:13px;color:var(--light)">מסייע לעיכול ומונע אכילת יתר.</span></div>
+    </div>
+    <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:22px;width:36px;text-align:center;flex-shrink:0">⏱️</span>
+      <div><strong style="display:block;font-size:14px;margin-bottom:3px">אחרי ארוחה — רק לאחר 20–30 דקות</strong><span style="font-size:13px;color:var(--light)">שתייה מיידית מדללת מיצי עיכול ומקשה על פירוק המזון.</span></div>
+    </div>
+    <div style="display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)">
+      <span style="font-size:22px;width:36px;text-align:center;flex-shrink:0">🏃</span>
+      <div><strong style="display:block;font-size:14px;margin-bottom:3px">במהלך האימון</strong><span style="font-size:13px;color:var(--light)">לפי הצורך — לא לחכות לצמא.</span></div>
+    </div>
+    <div style="display:flex;gap:14px;padding:14px 0">
+      <span style="font-size:22px;width:36px;text-align:center;flex-shrink:0">☕</span>
+      <div><strong style="display:block;font-size:14px;margin-bottom:3px">קפה</strong><span style="font-size:13px;color:var(--light)">אפשר ומותר. רצוי לא להתחיל בו את הבוקר — שתה מים קודם. לא אחרי 14:00.</span></div>
+    </div>
+  </div>
+
+  <div class="huberman-card" style="margin-top:16px;">
+    <div class="huberman-label">Huberman — Hydration Protocol</div>
+    <div class="huberman-title">אלקטרוליטים — לא רק מים</div>
+    <div class="huberman-body">הוברמן ממליץ על תוספת מלח (sodium) בבוקר — כף קטנה של מלח ים לכוס המים הראשונה. Sodium מסייע לספיגת מים לתוך התאים. במיוחד חשוב בימי אימון ובקיץ. לא קריטי לכולם — אבל עוזר לאנשים שמרגישים "שותים הרבה ועדיין לא מרגישים הידרטים".</div>
+    <div class="huberman-source">מקור: Huberman Lab — Optimize Your Water & Hydration</div>
+  </div>
+</div>
+
+<!-- ══ RULES ══ -->
+<div id="sec-rules" class="section">
+  <div class="sec-header">
+    <div class="sec-eyebrow">כללי אצבע</div>
+    <h2 class="sec-title">10 הרגלים שיעשו <span>את רוב העבודה</span></h2>
+    <p class="sec-desc">לא צריך להיות מושלם. צריך לעשות את הדברים הבסיסיים האלה ברוב הזמן.</p>
+  </div>
+
+  <div class="card" style="padding:4px 18px;">
+    <div class="rule-item"><div class="rule-num">1</div><div class="rule-body"><strong>תנועה יומיומית בבוקר</strong><p>מוביליטי, גמישות, מתיחות דינמיות — כל דבר שאתה מצליח להתמיד בו. 5–15 דקות בבוקר שמפעילות את הגוף ומכינות אותו ליום.</p></div></div>
+    <div class="rule-item"><div class="rule-num">2</div><div class="rule-body"><strong>ירקות בכל ארוחה</strong><p>לא להגביל, לא לחשוב — פשוט לצרף. כמה שיותר.</p></div></div>
+    <div class="rule-item"><div class="rule-num">3</div><div class="rule-body"><strong>שתייה מספקת</strong><p>מים לאורך כל היום. לא לחכות לצמא. 2 כוסות לפני כל ארוחה.</p></div></div>
+    <div class="rule-item"><div class="rule-num">4</div><div class="rule-body"><strong>אור שמש בבוקר</strong><p>10–30 דקות בחוץ — מסנכרן שעון ביולוגי, קורטיזול ושינה. Huberman protocol.</p></div></div>
+    <div class="rule-item"><div class="rule-num">5</div><div class="rule-body"><strong>לאכול לאט ועד שובע נעים</strong><p>הגוף צריך 15–20 דקות להרגיש שבע. לא עד תחושת פיצוץ.</p></div></div>
+    <div class="rule-item"><div class="rule-num">6</div><div class="rule-body"><strong>להכין אוכל מראש</strong><p>כשיש אוכל מוכן — לא מגיעים רעבים לאוכל גרוע.</p></div></div>
+    <div class="rule-item"><div class="rule-num">7</div><div class="rule-body"><strong>7–9 שעות שינה</strong><p>זה לא המלצה — זה דרישה ביולוגית. שינה גרועה מהרסת תזונה, אימון ומנטל.</p></div></div>
+    <div class="rule-item"><div class="rule-num">8</div><div class="rule-body"><strong>התאוששות פעילה</strong><p>Zone 2 cardio, נשימות, NSDR — לא רק מנוחה פסיבית.</p></div></div>
+    <div class="rule-item"><div class="rule-num">9</div><div class="rule-body"><strong>עקביות גם בסוף שבוע</strong><p>80% מהזמן — לא שלמות. אבל לא לנסוע מ-80% ל-10% בשישי שבת.</p></div></div>
+    <div class="rule-item"><div class="rule-num">10</div><div class="rule-body"><strong>להתמקד ברוב הזמן, לא בארוחה אחת</strong><p>ארוחה "גרועה" אחת לא תורסת כלום. ההמשכיות היא הכל.</p></div></div>
+  </div>
+
+  <div class="final-box">
+    <h2>🔥 התמדה > שלמות</h2>
+    <p>לא הארוחה הכי מושלמת של השנה. לא האימון הכי אפי. הארוחה הטובה מספיק — כל יום. זה מה שעושה את ההבדל.</p>
+  </div>
+</div>
+
+<script>
+function show(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('mainnav').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+function updateWater(val) {
+  document.getElementById('weight-display').textContent = val + ' ק"ג';
+  const low = (val * 0.035).toFixed(1);
+  const high = (val * 0.040).toFixed(1);
+  document.getElementById('water-result').innerHTML = low + '–' + high + ' <span>ליטר ביום</span>';
+}
+</script>
+</body>
+</html>
